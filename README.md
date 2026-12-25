@@ -1,35 +1,38 @@
 # PROJECT BATTLE 0.1
 
-Proyecto inicial de juego 3D de supervivencia para Android, desarrollado con Unity.
+Prototipo original de supervivencia 3D en tercera persona para Android, hecho con Unity.
 
-## Objetivo de plataforma
-- Android ARM64 (64 bits)
+## Qué incluye esta base
+
+- Arena de entrenamiento generada automáticamente al iniciar.
+- Personaje controlable en tercera persona.
+- Controles táctiles: joystick, cámara, atacar y saltar.
+- Cinco enemigos de práctica que persiguen al jugador.
+- Salud, proyectiles de energía y zona que se reduce.
+- Configuración inicial Android ARM64 y orientación horizontal.
+- Flujo de GitHub Actions para intentar compilar un APK.
+
+## Crear el APK desde Android
+
+No necesitas instalar Unity en tu teléfono. GitHub Actions ejecuta la compilación en la nube:
+
+1. Abre **Settings → Secrets and variables → Actions** en este repositorio.
+2. Añade los secretos `UNITY_LICENSE`, `UNITY_EMAIL` y `UNITY_PASSWORD` con los datos/licencia válidos de Unity.
+3. Abre la pestaña **Actions** y selecciona **Build Android APK**.
+4. Pulsa **Run workflow**. Si termina correctamente, abre esa ejecución y descarga el artefacto **Project-Battle-0.1-APK**.
+
+No compartas esos secretos ni los escribas en archivos del repositorio.
+
+## Configuración
+
+- Unity 2022.3.62f1
+- Android ARM64
 - Orientación horizontal
-- Calidad gráfica inicial: media, ajustable
-- Unity 2022.3 LTS o Unity 6
+- IL2CPP
+- Identificador Android: `com.projectbattle.game`
 
 ## Estado
-Esta es una base de prototipo: movimiento en tercera persona, salud, proyectiles y zona de combate. Todavía no es un APK, no incluye multijugador en línea, modelos finales, mapa terminado ni controles táctiles gráficos.
 
-## Cómo abrir
-1. En Unity Hub crea un proyecto **3D Core** llamado `ProjectBattle`.
-2. Copia la carpeta `Assets` de este repositorio al proyecto.
-3. Abre el proyecto y crea una escena con un suelo, obstáculos, un jugador (Capsule + CharacterController), una cámara y un objeto GameManager.
-4. Añade `PlayerController` al jugador y asigna la cámara.
-5. Añade `Health` al jugador y a los enemigos.
-6. Añade `ShrinkingBattleZone` a un objeto vacío; asigna un cilindro o círculo como visual de zona.
+Es una primera base jugable con figuras geométricas de Unity, no un juego terminado. Aún faltan modelos y animaciones originales, sonido, menú e interfaz de salud, optimización y pruebas en teléfonos reales. No incluye multijugador en línea ni recursos oficiales de Free Fire o Naruto.
 
-## Compilar Android
-En Unity instala Android Build Support, Android SDK & NDK Tools y OpenJDK desde Unity Hub. En Build Profiles selecciona Android y configura:
-- Scripting Backend: IL2CPP
-- Target Architectures: ARM64
-- Orientation: Landscape
-
-La compilación requiere Unity instalado o un servicio de compilación en la nube configurado con una licencia válida de Unity. GitHub solo almacena el código; no compila por sí solo el APK.
-
-## Controles
-En el Editor: WASD/flechas, mouse para cámara, clic izquierdo para disparar y Space para saltar.
-En Android faltan por conectar los controles UI: joystick para movimiento, zona táctil para cámara y botones para salto/ataque.
-
-## Nota de propiedad intelectual
-Nombre y contenido provisional originales. No incluye recursos oficiales de Free Fire ni Naruto. Usa solo modelos, audio, marcas y personajes propios o con licencia.
+El APK solo estará disponible si GitHub Actions finaliza sin errores y Unity acepta la licencia configurada.
