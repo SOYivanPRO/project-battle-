@@ -22,7 +22,6 @@ public static class ProjectBattleBuild
             new EditorBuildSettingsScene(scenePath, true)
         };
 
-        EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
         PlayerSettings.productName = "Project Battle 0.1";
         PlayerSettings.companyName = "Project Battle";
         PlayerSettings.bundleVersion = "0.1.0";
