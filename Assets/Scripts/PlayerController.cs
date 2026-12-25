@@ -1,6 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
+[RequireComponent(typeof(MobileControlsUI))]
 public class PlayerController : MonoBehaviour
 {
     public float moveSpeed = 5.5f;
@@ -37,7 +38,9 @@ public class PlayerController : MonoBehaviour
     }
 
     public void SetMoveInput(Vector2 input) => moveInput = Vector2.ClampMagnitude(input, 1f);
-    public void SetLookInput(Vector2 input) => lookInput = input;
+
+    // Acumula el movimiento del dedo hasta el siguiente fotograma.
+    public void SetLookInput(Vector2 input) => lookInput += input;
 
     public void Jump()
     {
@@ -66,7 +69,7 @@ public class PlayerController : MonoBehaviour
 
     private void AimCamera()
     {
-        if (!cameraTransform) return;
+        if (!cameraTransform) { lookInput = Vector2.zero; return; }
         yaw += lookInput.x * lookSensitivity;
         pitch = Mathf.Clamp(pitch - lookInput.y * lookSensitivity, -25f, 65f);
         Quaternion rotation = Quaternion.Euler(pitch, yaw, 0);
