@@ -9,7 +9,7 @@ public class MobileControlsUI : MonoBehaviour
     private PlayerController player;
     private Canvas canvas;
 
-    private void Awake()
+    private void Start()
     {
         if (!Application.isMobilePlatform) return;
         player = GetComponent<PlayerController>();
