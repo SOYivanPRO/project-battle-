@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Construye una arena jugable con primitivas para que el proyecto arranque sin assets externos.
+// Construye una arena de entrenamiento con objetos básicos, sin necesitar modelos externos.
 public class ProjectBattleBootstrap : MonoBehaviour
 {
     private void Start()
@@ -34,14 +34,13 @@ public class ProjectBattleBootstrap : MonoBehaviour
         player.tag = "Player";
         player.transform.position = new Vector3(0f, 1.1f, 0f);
         player.GetComponent<Renderer>().material = MaterialFor("Player");
-        CapsuleCollider oldCollider = player.GetComponent<CapsuleCollider>();
-        Destroy(oldCollider);
+        player.GetComponent<CapsuleCollider>().enabled = false;
         CharacterController character = player.AddComponent<CharacterController>();
         character.height = 2f;
         character.radius = 0.45f;
         player.AddComponent<Health>();
-        player.AddComponent<MobileControlsUI>();
         PlayerController controller = player.AddComponent<PlayerController>();
+        player.AddComponent<MobileControlsUI>();
 
         GameObject cameraObject = new GameObject("Main Camera");
         cameraObject.tag = "MainCamera";
@@ -51,19 +50,16 @@ public class ProjectBattleBootstrap : MonoBehaviour
         controller.cameraTransform = cameraObject.transform;
 
         GameObject zone = new GameObject("Battle Zone");
-        zone.transform.position = Vector3.zero;
         GameObject ring = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
         ring.name = "Zone Visual";
         ring.transform.SetParent(zone.transform, false);
         ring.transform.localScale = new Vector3(160f, 0.025f, 160f);
         ring.GetComponent<Renderer>().material = MaterialFor("Zone");
-        Collider ringCollider = ring.GetComponent<Collider>();
-        ringCollider.enabled = false;
+        ring.GetComponent<Collider>().enabled = false;
         ShrinkingBattleZone shrinking = zone.AddComponent<ShrinkingBattleZone>();
         shrinking.zoneVisual = ring.transform;
 
-        GameObject manager = new GameObject("Game Manager");
-        manager.AddComponent<GameManager>();
+        new GameObject("Game Manager").AddComponent<GameManager>();
 
         for (int i = 0; i < 5; i++)
         {
@@ -76,17 +72,13 @@ public class ProjectBattleBootstrap : MonoBehaviour
             bot.AddComponent<TrainingBot>();
         }
 
-        Debug.Log("Project Battle 0.1: arena creada. ¡Buena partida!");
+        Debug.Log("Project Battle 0.1: arena de entrenamiento creada.");
     }
 
-    private static Material MaterialFor(string key)
-    {
-        return Resources.Load<Material>("PB_" + key);
-    }
+    private static Material MaterialFor(string key) => MaterialCache.Get(key);
 
     private static void CreateMaterial(string key, Color color)
     {
-        // Los materiales se asignan directamente a los renderers al crear cada objeto.
         if (MaterialCache.Get(key) != null) return;
         MaterialCache.Set(key, new Material(Shader.Find("Standard")) { color = color });
     }
@@ -98,6 +90,4 @@ public class ProjectBattleBootstrap : MonoBehaviour
         public static Material Get(string key) => cache.ContainsKey(key) ? cache[key] : null;
         public static void Set(string key, Material material) => cache[key] = material;
     }
-
-    private static Material MaterialForCached(string key) => MaterialCache.Get(key);
 }
