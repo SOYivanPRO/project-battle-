@@ -13,6 +13,12 @@ public class ProjectBattleBootstrap : MonoBehaviour
         CreateMaterial("Wall", new Color(0.32f, 0.34f, 0.38f));
         CreateMaterial("Zone", new Color(0.15f, 0.55f, 1f));
 
+        // Ajustes modestos para mantener un objetivo de 30 FPS en móviles.
+        Application.targetFrameRate = 30;
+        QualitySettings.SetQualityLevel(0, true);
+        QualitySettings.shadows = ShadowQuality.Disable;
+        QualitySettings.antiAliasing = 0;
+
         GameObject ground = GameObject.CreatePrimitive(PrimitiveType.Plane);
         ground.name = "Arena Ground";
         ground.transform.localScale = new Vector3(18f, 1f, 18f);
@@ -58,7 +64,9 @@ public class ProjectBattleBootstrap : MonoBehaviour
         ShrinkingBattleZone shrinking = zone.AddComponent<ShrinkingBattleZone>();
         shrinking.zoneVisual = ring.transform;
 
-        new GameObject("Game Manager").AddComponent<GameManager>();
+        GameObject managerObject = new GameObject("Game Manager");
+        managerObject.AddComponent<GameManager>();
+        managerObject.AddComponent<BattleHUD>();
 
         for (int i = 0; i < 5; i++)
         {
