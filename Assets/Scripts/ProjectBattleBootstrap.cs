@@ -40,7 +40,6 @@ public class ProjectBattleBootstrap : MonoBehaviour
         character.radius = 0.45f;
         player.AddComponent<Health>();
         PlayerController controller = player.AddComponent<PlayerController>();
-        player.AddComponent<MobileControlsUI>();
 
         GameObject cameraObject = new GameObject("Main Camera");
         cameraObject.tag = "MainCamera";
