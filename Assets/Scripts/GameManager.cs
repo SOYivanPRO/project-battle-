@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
-    public int startingBots = 10;
+    public int startingBots = 5;
     public int AliveCount { get; private set; }
 
     private void Start()
